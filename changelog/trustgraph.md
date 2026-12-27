@@ -7,6 +7,162 @@ review_date: 2027-07-17
 
 # Changelog
 
+## v2.11 (2026-12-02)
+
+### Major Features
+- **Ontology Service** (#1204): Dedicated service for ontology
+  lifecycle management, replacing the per-extractor inline ontology
+  loading and embedding:
+  - Parses JSON-LD ontologies via rdflib, extracting OWL classes,
+    object properties, and datatype properties with labels, comments,
+    domain/range, subclass hierarchy, inverse properties, and
+    functional property markers
+  - Embeds all ontology elements into an in-memory vector store with
+    automatic embedding dimension detection from the active flow
+  - Subset selection via vector similarity search with configurable
+    `top-k` and `similarity-threshold`, plus dependency resolution
+    that pulls in parent classes, domain/range classes, inverse
+    properties, and related properties for selected classes
+  - Bypass mode returns the full ontology when total elements fall
+    below a configurable threshold
+  - Per-workspace state with async readiness events — consumers block
+    until ontology embedding completes
+  - Ontology extraction refactored to delegate subset selection to the
+    ontology service over pub/sub instead of managing its own loaders,
+    embedders, and vector stores per flow
+  - New CLI tools: `tg-put-ontology` (loads Turtle, RDF/XML,
+    N-Triples, or JSON-LD with auto-conversion), `tg-get-ontology`
+    (retrieves with format conversion), `tg-delete-ontology`,
+    `tg-list-ontologies`, `tg-invoke-ontology-subset`
+  - Gateway dispatch, REST API, WebSocket client, and Python SDK
+    methods (`ontology_subset`, `ontology_list`)
+- **NL-to-SPARQL Translation** (#1204): New `nl-sparql` service that
+  translates natural language questions to SPARQL queries with
+  ontology-aware entity resolution:
+  - Retrieves relevant ontology subset for schema context
+  - LLM-based entity mention extraction with type hints from the
+    ontology class hierarchy
+  - Entity resolution via typed graph embeddings — mentions are
+    embedded and matched against the knowledge graph with optional
+    `rdf_type` filtering to constrain matches to the expected class
+  - LLM SPARQL generation with full ontology context (classes, object
+    properties, datatype properties, namespace) and resolved entity
+    URIs
+  - Returns generated SPARQL and resolved entity mappings with
+    confidence scores
+  - New `tg-invoke-nl-sparql` CLI command with `--json` output
+  - Gateway dispatch, REST API, WebSocket client, and Python SDK
+    method (`nl_to_sparql`)
+- **SPARQL NL Query Orchestration** (#1204): New `sparql-nl-query`
+  service that chains NL-to-SPARQL translation with SPARQL execution
+  for end-to-end natural language querying:
+  - Translates the question via the `nl-sparql` service, then executes
+    the generated SPARQL via the existing SPARQL query service
+  - Returns the generated SPARQL, resolved entities, query type,
+    variable bindings, and ASK results in a single response
+  - Error propagation preserves partial results — if SPARQL execution
+    fails, the generated query and resolved entities are still returned
+  - New `tg-invoke-sparql-nl-query` CLI command with tabular and
+    `--json` output
+  - Gateway dispatch, REST API, WebSocket client, and Python SDK
+    method (`sparql_nl_query`)
+- **Field Extraction with Span Models** (#1182): New `trustgraph-span`
+  package for fast, verbatim field extraction using BIO span tagging
+  via ONNX Runtime, without requiring an LLM:
+  - Loads a quantized span-extraction model (default:
+    `tasksource/UltraBERT-150M-clairic-extraction`) from HuggingFace
+    Hub at startup
+  - Instruction-based extraction: each field has a natural language
+    instruction describing what to extract; all fields are batched
+    into a single ONNX forward pass
+  - BIO (Begin/Inside/Outside) tagging identifies exact text spans —
+    extracted values are verbatim substrings of the input, eliminating
+    hallucination
+  - Supports multiple spans per field (e.g. extracting all company
+    names from a document)
+  - Configurable model repository and max token sequence length via
+    flow parameters
+  - New `tg-invoke-field-extract` CLI command accepting JSON state
+    and field specifications
+  - Gateway dispatch, REST API, WebSocket client, and Python SDK
+    method (`field_extraction`)
+
+### Security
+- **User Context Stripping** (#1279): The gateway WebSocket mux now
+  strips any caller-supplied `user-context` from request payloads
+  before setting it from the signed identity, preventing privilege
+  escalation via forged roles or authorities
+- **Document Stream Workspace Auth** (#1281): The document-stream
+  endpoint now authorises against the resolved workspace via the
+  operation registry, with proper audit annotation, instead of reading
+  the workspace from the raw query string
+
+### Bug Fixes
+- **ReAct Args JSON Parsing** (#1203): Braces inside JSON string
+  values (e.g. `{"query": "find {x}"}`) no longer break the Args
+  parser in both the batch and streaming ReAct parsers; a new
+  `scan_braces` function tracks brace depth while respecting string
+  boundaries and escape sequences
+- **Config Queue Overrides** (#1199): Config request and response
+  queue overrides are now properly wired through `AsyncProcessor`,
+  gateway config receiver, flow service, and bootstrapper — previously
+  the overrides were defined in the config service but ignored
+  everywhere else, causing misrouted requests in custom deployments
+- **Kafka Backend Fixes** (#1201): Multiple fixes to the async Kafka
+  backend: topic creation before producer/consumer start, consumer
+  partition assignment polling, per-message offset acknowledgement
+  (was committing the entire consumer position), negative acknowledge
+  via partition seek, notify consumer offset reset respecting
+  `initial_position`, increased session/heartbeat timeouts, and
+  robust topic existence checking
+- **Serialization Union Types** (#1206): `dict_to_dataclass` now
+  correctly handles `list[T | None]` union item types by unwrapping
+  the `Optional` before attempting dataclass conversion
+- **Claude Temperature** (#1192): Removed temperature parameter from
+  Claude API calls to avoid API errors
+- **Duplicate Function** (#1198): Removed duplicate `_LANGTAG` regex
+  and `valid_language_tag` function in the N-Quads CLI module
+
+### Improvements
+- **Decision Scoring Parameter** (#1182): Decision scoring service
+  model parameter renamed from `--model-repo` to `--model` with
+  `ParameterSpec` registration, aligning with the field extraction
+  service convention
+
+### Breaking Changes
+- **Ontology extraction refactored**: The ontology extractor no longer
+  manages its own ontology loaders, embedders, or vector stores per
+  flow — it delegates to the new ontology service. Deployments must
+  wire the `ontology` service
+- **Decision scoring CLI**: `--model-repo` renamed to `--model`
+- **Legacy ontology query code removed**: The
+  `trustgraph.query.ontology` package (~5,500 lines) has been removed,
+  including `query_service`, `sparql_generator`, `cypher_generator`,
+  `answer_generator`, `backend_router`, `cache`, `error_handling`,
+  `monitoring`, `multi_language`, `ontology_matcher`,
+  `query_explanation`, `query_optimizer`, and `question_analyzer`
+
+### Infrastructure / Technical
+- **Python 3.14** (#1190): Base container images upgraded from Fedora
+  42 / Python 3.13 to Fedora 45 / Python 3.14; pulsar-client bumped
+  from 3.11.0 to 3.13.0
+- **IAM Capabilities**: Reader role gains `field-extraction`,
+  `ontology`, `nl-sparql`, and `sparql-nl-query:read` capabilities
+- **Testing** (#1205): Unit tests for ontology service (data classes,
+  dependency resolution, element text generation, handlers, parser,
+  subset selection), NL-to-SPARQL translation, SPARQL NL query
+  orchestration, ReAct args brace parsing, async processor config
+  queue wiring, document stream workspace auth, and user context
+  stripping
+- **Tech Specs**: New specifications for the field extraction service
+  and ontology service
+- **README** (#1138, #1139, #1140, #1146, #1148, #1168, #1169, #1170,
+  #1175): Revised branding to "Semantic Agent Governance Platform",
+  added ontology section, updated TypeScript libraries table, added
+  Docker Pulls badge, removed video embed
+
+---
+
 ## v2.10 (2026-10-25)
 
 ### Major Features
