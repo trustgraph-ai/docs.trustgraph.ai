@@ -7,6 +7,49 @@ review_date: 2027-07-17
 
 # Changelog - TrustGraph UI
 
+## v2.4.0 (2026-11-12) — released in TrustGraph 2.11
+
+### Features
+- **JSON-LD Ontology Format** (#82): Complete migration of the ontology
+  workbench from a custom OWL-inspired internal format to standard
+  JSON-LD, aligning the UI with the new backend ontology service:
+  - New `jsonld-ontology.ts` module with `normalizeJsonLd` /
+    `denormalizeToJsonLd` for round-trip conversion between expanded
+    JSON-LD and the UI's normalized working model
+  - Handles both expanded and compacted JSON-LD (with `@context` and
+    `@graph`) via automatic prefix expansion
+  - `NormalizedOntology` replaces the previous `Ontology` type, using
+    `Map<string, OntologyClass>` and `Map<string, OntologyProperty>`
+    instead of plain `Record` objects with inline OWL type strings
+  - `OntologyClass` and `OntologyProperty` types replace `OWLClass`,
+    `OWLObjectProperty`, and `OWLDatatypeProperty` with cleaner field
+    names (`labels` instead of `rdfs:label`, `comment` instead of
+    `rdfs:comment`, etc.)
+  - Ontology workbench components (`OntologyClassEditor`,
+    `OntologyClassTree`, `OntologyPropertyEditor`,
+    `OntologyPropertyTree`, `OntologyMetadataEditor`,
+    `OntologyWorkbench`, `OntologyList`) updated for the new types
+  - Importer, exporter, and validator utilities rewritten to operate
+    on `NormalizedOntology` — Turtle and OWL/XML import/export
+    preserved with updated internals
+  - Helper functions exported: `getLocalName`, `getNamespace`,
+    `getLabel`, `createEmptyOntology`
+  - `otherNodes` field preserves unrecognised JSON-LD nodes through
+    round-trip, preventing data loss for ontologies with extensions
+  - Config service integration stores/retrieves ontologies as JSON-LD
+    arrays, matching the backend's expected format
+
+### Bug Fixes
+- **Demo Data RDF Type in Entity Contexts** (#81): Entity contexts
+  generated during demo data import now include `rdf_type` arrays
+  collected from `rdf:type` triples during the Turtle parsing pass,
+  enabling type-aware embeddings for demo datasets. The
+  `EntityContext` interface gains an optional `rdf_type` field, and
+  the Turtle parser tracks a per-entity type map shared between the
+  triple and entity context generators
+
+---
+
 ## v2.3.6 (2026-10-25) — released in TrustGraph 2.10
 
 ### Features
