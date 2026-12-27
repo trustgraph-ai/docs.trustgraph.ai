@@ -110,11 +110,11 @@ TrustGraph follows a modular, microservices-based architecture built on an event
 
 ### Knowledge Infrastructure
 
-TrustGraph uses pluggable backends for knowledge storage:
+TrustGraph uses the following backends for knowledge storage:
 
-- **Graph store** — Stores entities and relationships. Options: Cassandra, Neo4j, Memgraph, FalkorDB
-- **Vector store** — Stores embeddings for semantic search. Options: Qdrant, Milvus
-- **Structure store** — Stores structured data extracts. Options: Cassandra
+- **Graph store** — Stores entities and relationships in Cassandra
+- **Vector store** — Stores embeddings for semantic search in Qdrant
+- **Structure store** — Stores structured data extracts in Cassandra
 
 ### Service Architecture
 
