@@ -88,6 +88,13 @@ Most CLI commands support these common options:
 - [`tg-export-workspace-config`](tg-export-workspace-config) - Export workspace configuration to JSON
 - [`tg-import-workspace-config`](tg-import-workspace-config) - Import workspace configuration from JSON
 
+**Ontology Management:**
+- [`tg-put-ontology`](tg-put-ontology) - Load an ontology from file (Turtle, RDF/XML, N-Triples, or JSON-LD)
+- [`tg-get-ontology`](tg-get-ontology) - Retrieve a loaded ontology with optional format conversion
+- [`tg-delete-ontology`](tg-delete-ontology) - Delete a loaded ontology
+- [`tg-list-ontologies`](tg-list-ontologies) - List loaded ontologies and their status
+- [`tg-invoke-ontology-subset`](tg-invoke-ontology-subset) - Select relevant ontology subset for given text
+
 **Graph Data Operations:**
 - [`tg-show-graph`](tg-show-graph) - Dump graph triples (streaming)
 - [`tg-query-graph`](tg-query-graph) - Pattern-matching graph queries
@@ -124,10 +131,13 @@ Most CLI commands support these common options:
 - [`tg-invoke-structured-query`](tg-invoke-structured-query) - Execute queries against structured data
 - [`tg-invoke-rows-query`](tg-invoke-rows-query) - Query structured data rows
 - [`tg-invoke-sparql-query`](tg-invoke-sparql-query) - Execute SPARQL queries against the knowledge graph
+- [`tg-invoke-nl-sparql`](tg-invoke-nl-sparql) - Translate natural language to SPARQL with entity resolution
+- [`tg-invoke-sparql-nl-query`](tg-invoke-sparql-nl-query) - Answer natural language questions via SPARQL (translate and execute)
 
-**Classification & Decision Scoring:**
+**Classification, Decision Scoring & Field Extraction:**
 - [`tg-invoke-cloze`](tg-invoke-cloze) - Classify text using a trained cloze model
 - [`tg-invoke-decision-scoring`](tg-invoke-decision-scoring) - Score structured decisions using the Laya model
+- [`tg-invoke-field-extract`](tg-invoke-field-extract) - Extract fields from text using span-extraction models
 - [`tg-list-cloze-models`](tg-list-cloze-models) - List cloze model instances in a workspace
 - [`tg-list-models`](tg-list-models) - List available models from the text-completion backend
 
