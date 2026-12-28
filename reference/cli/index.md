@@ -60,7 +60,7 @@ Most CLI commands support these common options:
 - [`tg-start-flow`](tg-start-flow) - Start a processing flow
 - [`tg-stop-flow`](tg-stop-flow) - Stop a running flow
 - [`tg-show-flows`](tg-show-flows) - List all configured flows
-- [`tg-show-flow-state`](tg-show-flow-state) - Show current flow states
+- [`tg-show-consumer-state`](tg-show-consumer-state) - Show consumer running states (replaces `tg-show-flow-state`)
 
 **Flow Blueprint Management:**
 - [`tg-put-flow-blueprint`](tg-put-flow-blueprint) - Upload/update flow blueprint definition
@@ -100,6 +100,20 @@ Most CLI commands support these common options:
 - [`tg-query-graph`](tg-query-graph) - Pattern-matching graph queries
 - [`tg-graph-to-turtle`](tg-graph-to-turtle) - Export graph to Turtle format (RDF-star)
 - [`tg-load-turtle`](tg-load-turtle) - Import triples from Turtle files
+- [`tg-write-triples`](tg-write-triples) - Write triples from N-Triples on stdin
+- [`tg-delete-triples`](tg-delete-triples) - Delete triples by pattern (subject/predicate/object wildcards)
+- [`tg-list-named-graphs`](tg-list-named-graphs) - List named graphs and their current versions
+
+**Graph Versioning:**
+- [`tg-bump-graph-version`](tg-bump-graph-version) - Create a new version for a named graph
+- [`tg-list-graph-versions`](tg-list-graph-versions) - Show version history for a named graph
+- [`tg-describe-graph-version`](tg-describe-graph-version) - Set a description on a graph version
+- [`tg-label-graph-version`](tg-label-graph-version) - Set a symbolic name on a graph version
+- [`tg-revert-graph`](tg-revert-graph) - Restore a named graph to a previous version
+- [`tg-diff-graph`](tg-diff-graph) - Show added/removed triples between two versions
+- [`tg-purge-graph-history`](tg-purge-graph-history) - Purge version history older than a cutoff
+- [`tg-sync-triples`](tg-sync-triples) - Diff-load triples from RDF files into a named graph
+- [`tg-sync-knowledge`](tg-sync-knowledge) - Sync triples and entity contexts from RDF files
 
 ### Document Processing & Library Management
 
@@ -133,6 +147,12 @@ Most CLI commands support these common options:
 - [`tg-invoke-sparql-query`](tg-invoke-sparql-query) - Execute SPARQL queries against the knowledge graph
 - [`tg-invoke-nl-sparql`](tg-invoke-nl-sparql) - Translate natural language to SPARQL with entity resolution
 - [`tg-invoke-sparql-nl-query`](tg-invoke-sparql-nl-query) - Answer natural language questions via SPARQL (translate and execute)
+- [`tg-invoke-multihop-rag`](tg-invoke-multihop-rag) - Multi-hop iterative RAG with reflection
+- [`tg-invoke-graph-diff-rag`](tg-invoke-graph-diff-rag) - Explain changes between graph versions using RAG
+
+**Composable Retrieval Services:**
+- [`tg-invoke-concept-extraction`](tg-invoke-concept-extraction) - Extract concepts from a natural language query
+- [`tg-invoke-knowledge-retrieval`](tg-invoke-knowledge-retrieval) - Retrieve a ranked subgraph from concepts or entities
 
 **Classification, Decision Scoring & Field Extraction:**
 - [`tg-invoke-cloze`](tg-invoke-cloze) - Classify text using a trained cloze model
@@ -164,6 +184,48 @@ Most CLI commands support these common options:
 **Prompt Management:**
 - [`tg-set-prompt`](tg-set-prompt) - Configure prompt templates
 - [`tg-show-prompts`](tg-show-prompts) - List configured prompts
+
+### Execution Orchestration
+
+**Orchestrator & Planner:**
+- [`tg-invoke-orchestrator`](tg-invoke-orchestrator) - Run an execution workflow (plan-execute, execute-plan, or execute-workflow)
+- [`tg-invoke-planner`](tg-invoke-planner) - Generate an execution plan from a natural language goal
+- [`tg-invoke-action`](tg-invoke-action) - Invoke an action worker with a capability and typed artifacts
+- [`tg-show-actions`](tg-show-actions) - List registered action handlers and their port definitions
+
+**Pipeline Services:**
+- [`tg-invoke-document-decode`](tg-invoke-document-decode) - Decode a document via docling
+- [`tg-invoke-chunk`](tg-invoke-chunk) - Chunk a document via the chunker service
+- [`tg-invoke-extraction`](tg-invoke-extraction) - Extract triples and entity contexts from text
+- [`tg-invoke-query-formulation`](tg-invoke-query-formulation) - Translate a question to a QuerySpec against a schema
+
+**Policy & Verification:**
+- [`tg-invoke-policy`](tg-invoke-policy) - Evaluate an execution policy checkpoint
+- [`tg-invoke-verification`](tg-invoke-verification) - Verify an artifact against an expected type
+
+**Execution Config — Policy Rules:**
+- [`tg-list-policy-rules`](tg-list-policy-rules) - List execution policy rules
+- [`tg-get-policy-rule`](tg-get-policy-rule) - Retrieve a policy rule (label and Turtle)
+- [`tg-put-policy-rule`](tg-put-policy-rule) - Load a policy rule from a Turtle file
+- [`tg-delete-policy-rule`](tg-delete-policy-rule) - Delete a policy rule
+
+**Execution Config — Capabilities:**
+- [`tg-list-capabilities`](tg-list-capabilities) - List capabilities
+- [`tg-get-capability`](tg-get-capability) - Retrieve a capability definition
+- [`tg-put-capability`](tg-put-capability) - Create or update a capability
+- [`tg-delete-capability`](tg-delete-capability) - Delete a capability
+
+**Execution Config — Schemas:**
+- [`tg-list-schemas`](tg-list-schemas) - List schemas
+- [`tg-get-schema`](tg-get-schema) - Retrieve a schema
+- [`tg-put-schema`](tg-put-schema) - Create or update a schema
+- [`tg-delete-schema`](tg-delete-schema) - Delete a schema
+
+**Execution Config — Remote Actions:**
+- [`tg-list-remote-actions`](tg-list-remote-actions) - List remote action registrations
+- [`tg-get-remote-action`](tg-get-remote-action) - Retrieve a remote action
+- [`tg-put-remote-action`](tg-put-remote-action) - Create or update a remote action
+- [`tg-delete-remote-action`](tg-delete-remote-action) - Delete a remote action
 
 ### Explainability & Provenance
 
