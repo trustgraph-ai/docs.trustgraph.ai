@@ -337,9 +337,6 @@ evaluator:
   (#1285) — SDK and CLI consumers must update
 - **`tg-show-flow-state` renamed** to `tg-show-consumer-state` (#1433)
   with updated metrics naming
-- **Execution plan `params` renamed to `inputs`** with plan reasoning
-  field (#1457, #1470)
-- **Execution mode `auto` renamed to `plan-execute`** (#1310)
 
 ### Infrastructure & Technical
 - Execution ontologies: `tg-exec.ttl` (537 lines) and

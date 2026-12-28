@@ -7,6 +7,36 @@ review_date: 2027-07-17
 
 # Changelog - TrustGraph UI
 
+## v2.5.0 (2026-12-23) — released in TrustGraph 3.2
+
+### Features
+- **Orchestrator Page** (#92, #93): Full UI for the execution
+  orchestrator with DAG visualisation, workflow management, and plan
+  editing:
+  - Interactive DAG view of execution plans showing steps, typed
+    artifact ports, and data flow between actions
+  - Policy detail display — view ALLOW/DENY/FILTER verdicts and
+    redaction directives at each checkpoint
+  - Workflow management: create, edit, and run parameterised plans
+    from the UI
+  - Plan editor for modifying step graphs, input bindings, and
+    execution mode
+- **Action Explorer** (#91): Discovery component for the execution
+  layer's registered action handlers — browse available capabilities,
+  view typed input/output port schemas, and inspect action metadata
+
+### Bug Fixes
+- Fix security vulnerabilities in dependencies (#83)
+- Rename `response` field to `triples` in the triples query API to
+  match backend change (#86)
+- Bundle TypeScript declarations into single `dist/index.d.ts` in
+  trustgraph-client (#89)
+
+### Improvements
+- Add `/api/metrics` proxy route to UI server (#90)
+- Add pre-release dist-tag support to npm publish workflow (#87)
+- Add vite override to fix dependency resolution (#88)
+
 ## v2.4.0 (2026-11-12) — released in TrustGraph 2.11
 
 ### Features
