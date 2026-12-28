@@ -1,6 +1,6 @@
 ---
 title: What next?
-nav_order: 8
+nav_order: 9
 parent: Learn about TrustGraph
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: How do people use TrustGraph?
-nav_order: 6
+nav_order: 7
 parent: Learn about TrustGraph
 ---
 

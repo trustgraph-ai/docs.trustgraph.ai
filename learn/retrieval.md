@@ -100,5 +100,5 @@ searches.
 
 ## Next
 
-[Explainability](explainability) — how TrustGraph traces answers back
-to their sources.
+[Execution orchestration](execution) — how TrustGraph composes
+multi-step workflows with typed artifacts and policy enforcement.
