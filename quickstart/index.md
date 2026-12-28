@@ -20,6 +20,8 @@ knowledge graph, and seen explainability in action.
 5. **Run SPARQL queries** against structured knowledge
 6. **Explore the graph** visually in the Context Graph viewer
 7. **Track changes** with graph versioning and Diff RAG
+8. **Run multi-step queries** with execution orchestration
+9. **Control access** with SHACL-based execution policies
 
 The whole thing takes under 30 minutes.
 

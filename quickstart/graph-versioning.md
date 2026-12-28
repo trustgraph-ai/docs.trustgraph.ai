@@ -131,5 +131,5 @@ tg-invoke-graph-diff-rag \
 
 ## Next
 
-[What next?](what-next) — you've completed the quickstart. Here's
-where to go from here.
+[Execution orchestration](execution) — turn natural-language
+questions into multi-step plans that run automatically.
