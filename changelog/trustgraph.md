@@ -7,6 +7,356 @@ review_date: 2027-07-17
 
 # Changelog
 
+## v3.2 (2026-12-24)
+
+### Major Features
+- **Execution Orchestrator** (#1212, #1221, #1294, #1307, #1314):
+  Full workflow execution engine for composing multi-step pipelines of
+  actions (retrieval, extraction, synthesis, remote calls) into
+  declarative plans:
+  - Orchestrator service receives a plan (or invokes the planner to
+    generate one), dispatches steps to action workers, streams
+    intermediate artifacts between steps, and collects final outputs
+  - Action worker with 13+ built-in handlers: document-decode,
+    chunking, extraction, text-completion, prompt, image-to-text,
+    retrieval (graph-rag, doc-rag, embeddings, SPARQL, triples,
+    concepts), query-formulation, query-spec-join,
+    query-spec-summarise, MCP tool, and remote action
+  - Typed artifact ports (DocumentArtifact, SubgraphArtifact,
+    QuerySpecArtifact, GeoJsonArtifact, ExtractionArtifact, etc.)
+    with JSON-LD serialisation for inter-step data exchange
+  - Streaming execution pipeline — action handlers stream chunked
+    output through artifact transforms as work progresses
+  - Parameterised plans with `input:` bindings for reusable workflows,
+    explicit plan inputs/outputs, and `plan-execute` execution mode
+  - Planner service generates step graphs from natural language goals
+    using capability metadata and typed port contracts
+  - Gateway dispatch, REST API, WebSocket client, Python SDK, and
+    dedicated CLIs: `tg-invoke-orchestrator`, `tg-invoke-action`,
+    `tg-invoke-planner`, `tg-invoke-query-formulation`,
+    `tg-invoke-chunk`, `tg-invoke-extraction`,
+    `tg-invoke-document-decode`, `tg-show-actions`
+- **Execution Policy Engine** (#1296, #1396, #1411–#1416): SHACL-based
+  policy enforcement at orchestrator checkpoints:
+  - Policy rules authored in Turtle with the `tg-exec-pol:` ontology,
+    evaluated by constructing an RDF graph of execution context
+    (plan, step, artifacts, user identity) and running SHACL validation
+  - Step-egress checkpoint (phase 1: ALLOW/DENY), artifact-egress
+    checkpoint (phase 2: ALLOW/DENY/FILTER), and step-ingress
+    checkpoint with inline policy and literal parameter enrichment
+  - FILTER verdict with redaction directives — policy can mask,
+    truncate, or remove fields from artifacts before they reach
+    downstream steps
+  - Disclosure model: policy decisions generate explain triples for
+    full audit trail of what was allowed, denied, or redacted
+  - Per-workspace node-determination cache isolation
+  - CRUD CLIs: `tg-list-policy-rules`, `tg-get-policy-rule`,
+    `tg-put-policy-rule`, `tg-delete-policy-rule`; test CLI:
+    `tg-invoke-policy`
+- **Graph Versioning** (#1241, #1245, #1248, #1256, #1268, #1272):
+  Append-only version history for the knowledge graph with diff-based
+  sync and version-aware retrieval:
+  - Each graph mutation creates a version record with timestamp,
+    description, and semantic label
+  - `tg-sync-triples` diff-load utility: compares a local Turtle/NQuads
+    file against the current graph state and applies only the
+    additions and deletions, creating a new version
+  - `tg-sync-knowledge` with predicate-filtered entity contexts
+  - Graph-diff RAG service: explains what changed between two graph
+    versions using natural language
+  - Graph RAG pipeline gains version awareness — queries can target
+    a specific graph version
+  - `GRAPH <iri>` SPARQL clause filters by named graph
+  - Purge handler for version history cleanup
+  - CLIs: `tg-bump-graph-version`, `tg-list-graph-versions`,
+    `tg-describe-graph-version`, `tg-label-graph-version`,
+    `tg-revert-graph`, `tg-diff-graph`, `tg-purge-graph-history`,
+    `tg-list-named-graphs`, `tg-delete-triples`, `tg-write-triples`,
+    `tg-sync-triples`, `tg-sync-knowledge`
+- **Execution Explainability** (#1219, #1321, #1330, #1331, #1339,
+  #1340, #1432): Three-tier explainability framework for the execution
+  layer:
+  - Plan-level explain: orchestrator emits plan structure and step
+    progress as explain artifacts
+  - Action-level explain: framework-level explain port injection in
+    action workers — every handler automatically produces explain
+    output describing its inputs, outputs, and decisions
+  - Detail-level explain (Tier 3): full action detail protocol with
+    signal discriminator, agent latency/token/error data exposure,
+    and CLI stream buffering
+  - Unified explain port as `ExplainArtifact` across all tiers
+- **Verification Service** (#1419): Wired into the orchestrator to
+  validate action outputs against expected schemas and constraints
+  before passing artifacts downstream
+- **Multi-Hop RAG** (#1267, #1367): Iterative multi-hop retrieval
+  orchestration that follows entity relationships across multiple
+  graph traversals to answer complex questions requiring reasoning
+  over chains of facts, with reflection-based iteration control
+- **Composable GraphRAG** (#1209, #1211): Decomposed the monolithic
+  GraphRAG service into composable sub-services — concept extraction,
+  knowledge retrieval (with graph traversal), and synthesis — enabling
+  mix-and-match retrieval pipelines and independent scaling.
+  New CLIs: `tg-invoke-concept-extraction`,
+  `tg-invoke-knowledge-retrieval`
+- **Reflection Prompt Handling** (#1342): Validation and handling for
+  reflection prompts, enabling iterative self-correction in multi-hop
+  and agent workflows
+
+### Security Fixes
+- **SSRF mitigation** in web remote-action fetch operation (#1439,
+  #1441)
+- **Capability-gated triples service**: read/write operations now
+  require matching capability (#1298)
+- **Capability-gated passthrough services**: each `thru/` service
+  requires its own per-service capability (#1282)
+- **Document-stream workspace authorisation**: document-stream
+  requests are now authorised against the target workspace (#1280)
+- **User-context stripping on all gateway routes**: caller-supplied
+  user-context is stripped on every gateway route, not just a
+  subset (#1278)
+
+### Bug Fixes
+
+**SPARQL engine** (batched): Extensive fixes to the SPARQL algebra
+evaluator:
+- Propagate outer solution bindings into `EXISTS` / `NOT EXISTS`
+  patterns; clear EXISTS cache per solution (#1365, #1391)
+- Handle `AskQuery` properly instead of returning `True`
+  unconditionally (#1388)
+- Enforce per-solution disjointness in `MINUS`; unbound compatibility
+  in joins (#1403)
+- Correct aggregates without `GROUP BY` and default `GROUP_CONCAT`
+  separator (#1305)
+- Honour `DISTINCT` in `SUM`, `AVG`, and `GROUP_CONCAT`; skip
+  unbound rows in `SAMPLE` (#1424)
+- Numeric ordering in `MIN`/`MAX`; ignore unbound values in
+  `COUNT(?var)` (#1402)
+- Enforce variable consistency for repeated variables in BGP triple
+  patterns (#1377)
+- Fix `LANGMATCHES` subtag boundary, `SUBSTR` negative length, and
+  `langString DATATYPE` (#1404)
+- Expand `REPLACE` group references with SPARQL rules (#1250, #1251)
+- Emit valid `xsd:dateTime` offset with colon in `NOW()` (#1454)
+- Keep datatype of numbers computed in SPARQL expressions; read
+  exponent doubles as numbers (#1447, #1448)
+- Do not drop rows silently at the query limit (#1460)
+- `GRAPH ?var` enumerates named graphs and binds variable (#1246)
+
+**Chunking** (batched): Multiple chunking pipeline fixes:
+- Track recursive chunk offsets and add chunker invariant tests (#1443)
+- Handle special token literals, empty multibyte slices, and invalid
+  bounds in token chunker (#1436)
+- Trim carried-over overlap so recursive chunks stay within
+  `chunk_size` (#1395)
+- Keep token chunks on character boundaries and report `char_offset`
+  (#1378)
+- Compute exact document `char_offset` in recursive chunker (#1336,
+  #1359)
+
+**Execution layer** (batched):
+- Key orchestrator merge buffers by from-port so `apply_input_transform`
+  finds virtual port values (#1383)
+- Merge all streamed tabular chunks in `LlmSynthesisHandler` (#1352)
+- Reject unknown tabular-redact methods (#1348)
+- Finalize all seen output ports in orchestrator step completion (#1392)
+- Serialize plan outputs and fix delivery tracking (#1429)
+- Register fan-out correlation before emitting subagent requests in
+  `SupervisorPattern` (#1421)
+- Canonical artifact dicts for policy evaluation (#1450)
+- Support raw text input in `ChunkerClient.chunk_stream` (#1394)
+- Serialize `UserContext` to JSON string in `RemoteActionHandler` (#1380)
+- Isolate `NodeDeterminationCache` per workspace in triples-policy
+  service (#1422)
+
+**Agent**:
+- Preserve line breaks and indentation in ReAct Final Answer (#1465)
+- Return `__parse_error__` Action on streaming ReAct parse errors (#1364)
+- Ignore braces inside JSON strings when finding the end of a ReAct
+  Final Answer (#1228)
+- Keep the space between words when a streamed thought is split (#1254)
+
+**Gateway & API**:
+- Prevent mux worker head-of-line blocking and `UnboundLocalError`
+  (#1312)
+- Surface connection-closed errors instead of hanging (#1276, #1347)
+- Notify pending waiters on clean WebSocket close (#1358)
+- Scope `CoreExport`/`CoreImport` queues by workspace (#1382)
+- Encode triples_query terms as wire Term dicts in `AsyncSocketClient`
+  and `AsyncFlow` (#1406, #1409)
+- Keep `metadata.root` through rows import (#1349); keep `chunk_id`
+  and root through embeddings import/export (#1333)
+- Register `text-load` and `document-load` in flow service registry
+  (#1369)
+- Fix `serialize_processing_metadata` document_id check (#1387)
+- Encode agent errors with `type`, not the missing `code` (#1239)
+- Send metadata envelope in `AsyncBulkClient.import_triples` and
+  `import_entity_contexts` (#1401)
+- Extract vector from list returned by `FlowInstance.embeddings` in
+  REST query helpers (#1355)
+- Raise queued exceptions in `ActionSession.receive` and
+  `RemoteActionSession.receive` (#1353)
+- Handle queue waiters in `RequestResponseClient.close` and response
+  loop errors (#1345)
+
+**Storage & query**:
+- Prevent cross-workspace and collection name collisions in Milvus
+  (#1384)
+- Do not delete vectors of other collections sharing a name prefix
+  (#1236)
+- Scope Cassandra rows partition cache by workspace (#1357)
+- Clean up `graph_versions` and `graph_version_log` in
+  `delete_collection` (#1385)
+- Stop inverting Milvus COSINE similarity scores (#1374)
+- Require decimal dimension suffix in Qdrant row-embeddings
+  `find_collection` and deletion (#1354, #1370)
+- Give each workspace/collection its own FTS5 keyword-index table
+  (#1334)
+- Apply limit after `order_by` sorting in rows-query instead of
+  truncating first (#1390)
+- Fix `not_in` filter operator parsing in Cassandra `_matches_filters`
+  (#1372)
+
+**Retrieval**:
+- Register config handler with `self.config_key` in `nlp_query` and
+  `structured_diag` (#1381)
+- NL-SPARQL: send error response on exception in `on_message` (#1356)
+- Compare `Term` types against schema constants in graph-diff-rag
+  (#1324)
+- Set `message_type=chunk` on non-streaming `DocumentRagResponse` and
+  `end_of_session=True` on errors (#1373)
+
+**CLI**:
+- Make bulk loads finish: bounded retries, resume, and no keepalive
+  drops (#1316)
+- Stream Turtle files in `tg-load-turtle` instead of parsing them
+  whole (#1302)
+- Honour `has_header: false` in `tg-load-structured-data` CSV parsing
+  (#1327)
+- Fix `tg-save-doc-embeds` payload keys and synchronous main
+  entrypoint (#1386)
+- Fix `load_doc_embeds` payload keys and `--collection` override
+  (#1368)
+- Decode UCHAR escapes in N-Triples IRIs (#1260)
+- Read `datatype` and `language` from wire keys `dt` and `ln` when
+  exporting triples (#1262)
+- Decode string escapes and keep non-http IRIs in `tg-write-triples`
+  (#1244)
+- Preserve `Uri` and `Literal` term types in `import_workspace`
+  library metadata (#1393)
+- Update `tg-verify-system-status` to use `tg_processor_info` metric
+  name (#1435)
+- Update metrics naming and replace `tg-show-flow-state` with
+  `tg-show-consumer-state` (#1433)
+
+**LLM providers**:
+- Apply `response_format` and schema in Bedrock Anthropic requests
+  (#1375)
+- Apply response schema in Claude and VertexAI streaming requests
+  (#1332, #1326)
+- Apply response schema in Azure OpenAI and TGI streaming requests
+  (#1328)
+- Apply response schema in Cohere requests (#1344)
+- Default to `claude-sonnet-4-6` and reuse `default_model` in CLI
+  (#1452)
+- Default vLLM to an instruction-tuned model; call the chat endpoint
+  (#1398, #1431)
+- Guard against `None` token counts during Google AI Studio streaming
+  (#1407)
+- Handle empty text response in non-streaming `PromptClient.prompt`
+  (#1408)
+- Support json and jsonl templates when `streaming=True` (#1376)
+
+**Other**:
+- Use deterministic UUIDv5 point IDs for Qdrant graph and document
+  embeddings (#1453)
+- Key row-embeddings deduplication by `(index_name, text)` (#1366)
+- Scope `LibraryTableStore.list_children` by workspace (#1363)
+- Scope pattern deletion to `named_graph` when `g` is unset (#1362)
+- Yield final empty chunk when streaming a 0-byte document (#1361)
+- Parse nested triple JSON string and handle BLANK terms in
+  `deserialize_term` (#1405)
+- Fall back to default URI in `TripleConverter` when element URI is
+  empty (#1350)
+- Preserve `enabled` and `must_change_password` on partial
+  user/workspace updates (#1389)
+- Recreate `BytesIO` stream on each S3 `put_object` retry (#1423)
+- Read `Identity.default_workspace` instead of nonexistent
+  `Identity.workspace` (#1425)
+- Validate `%PDF-` header before decoding PDF blobs (#1225)
+- Handle fetch_blob errors gracefully and clean up Mistral temp
+  files (#1313)
+- Replace bare `except` clauses with specific exceptions (#1311)
+- Validate JSONL items and required fields in `kg-extract-agent`
+  (#1371)
+- Embed batch of texts instead of list of lists in HF embeddings
+  (#1323)
+- Support semantic labels in diff v1/v2 arguments (#1273)
+- Apply `controlled-by` before type defaults (#1240)
+- Preserve literal language in `to_value` for language filtering
+  (#1346)
+- Follow agent traces through `PatternDecision` in explainability
+  (#1231)
+- Make `ActionResponse.is_final` session-level, not per-port (#1343)
+
+### Improvements
+- **Performance: event-driven SenderPool**: replace polling sleeps
+  with event-driven wakeup in `SenderPool`, reducing idle CPU and
+  latency (#1430)
+- **Performance: concurrent librarian reads**: allow concurrent
+  `stream-document` reads on RabbitMQ; avoid redundant S3 HEAD in
+  `stream_document` (#1445, #1455)
+- **Performance: bounded document-RAG chunk fetches**: limit concurrent
+  chunk fetches in `Query.get_docs` (#1446)
+- **OpenDesign Router provider**: new text-completion provider for the
+  OpenDesign Router API (#1418)
+- **AssetFeed embeddings and reranker processors**: new processors for
+  AssetFeed-based embedding and reranking pipelines (#1287)
+- **Ontology catalog integration**: `tg-put-ontology` can load
+  ontologies directly from the ohi.dev catalog (#1230)
+- **`is_null` / `is_not_null` filter operators** for structured data
+  queries (#1252)
+- **Ontology-scoped extraction**: extraction pipeline gains
+  `ontology_ids` parameter to select which ontologies provide context
+  (#1320)
+- **Source grounding evaluation harness**: reproducible GraphRAG source
+  coverage evaluation tool under `dev-tools/` (#1213)
+- **Container layer reordering**: heavy downloads precede wheel
+  installs for faster rebuilds (#1223)
+
+### Breaking Changes
+- **Major version bump to 3.x**: inter-package dependency bounds
+  updated from `2.x` to `3.x`; existing `2.x` deployments must
+  upgrade all packages together (#1210, #1259, #1300)
+- **Removed Pinecone, Neo4j, Memgraph, and FalkorDB stores** (#1283):
+  storage backends consolidated to Cassandra, Qdrant, and Milvus.
+  All corresponding query services, storage writers, and tests removed
+- **Removed legacy `KnowledgeGraph` class and `GRAPH_WILDCARD`
+  sentinel** (#1247); sync KG code removed, entity resolver
+  simplified, `async_` prefix dropped (#1288)
+- **Triples query response key renamed** from `response` to `triples`
+  (#1285) — SDK and CLI consumers must update
+- **`tg-show-flow-state` renamed** to `tg-show-consumer-state` (#1433)
+  with updated metrics naming
+- **Execution plan `params` renamed to `inputs`** with plan reasoning
+  field (#1457, #1470)
+- **Execution mode `auto` renamed to `plan-execute`** (#1310)
+
+### Infrastructure & Technical
+- Execution ontologies: `tg-exec.ttl` (537 lines) and
+  `tg-exec-pol.ttl` (384 lines) define the execution and policy
+  vocabularies in OWL/SHACL
+- Extensive tech specs added: execution core, execution streaming,
+  execution policy/verification, graph versioning, graph-diff RAG,
+  graph-diff load, query-spec artifact, distributed explainability,
+  execution explainability
+- PEP 440 version translation for PyPI packages (#1216); pre-release
+  version support in inter-package dependencies (#1217)
+- Execution config CRUD CLIs for schemas, capabilities, and remote
+  actions: `tg-{list,get,put,delete}-schema`,
+  `tg-{list,get,put,delete}-capability`,
+  `tg-{list,get,put,delete}-remote-action`
+- `ohi-sdk` added as a CLI dependency for ontology catalog integration
+
 ## v2.11 (2026-12-02)
 
 ### Major Features
