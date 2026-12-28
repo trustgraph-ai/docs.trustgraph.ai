@@ -1,6 +1,6 @@
 ---
 title: What next?
-nav_order: 12
+nav_order: 13
 parent: Quickstart
 ---
 
@@ -8,7 +8,8 @@ parent: Quickstart
 
 You've deployed TrustGraph, loaded data, queried with Graph RAG, seen
 explainability in action, used ontologies for precision extraction,
-run SPARQL queries, and explored the Context Graph.
+run SPARQL queries, explored the Context Graph, and tracked changes
+with graph versioning.
 
 Here's where to go from here.
 

@@ -36,5 +36,5 @@ fits together.
 
 ## Next
 
-[What next?](what-next) — you've completed the quickstart. Here's
-where to go from here.
+[Graph versioning](graph-versioning) — track changes, compare
+snapshots, and ask questions about what changed.

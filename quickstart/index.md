@@ -19,6 +19,7 @@ knowledge graph, and seen explainability in action.
 4. **Use ontologies** to control what knowledge gets extracted
 5. **Run SPARQL queries** against structured knowledge
 6. **Explore the graph** visually in the Context Graph viewer
+7. **Track changes** with graph versioning and Diff RAG
 
 The whole thing takes under 30 minutes.
 
