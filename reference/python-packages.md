@@ -35,7 +35,7 @@ version numbers.
 | Package | Description | Major Dependencies | Scripts |
 |---------|-------------|-------------------|---------|
 | `trustgraph-base` | Minimal base classes and API support | `pulsar-client`, `prometheus-client` | None |
-| `trustgraph-flow` | Core AI processing pipeline capabilities | `anthropic`, `openai`, `langchain`, `neo4j`, `milvus`, `pinecone`, `qdrant`, `fastembed`, `ollama`, `cohere`, `mistralai` | 60+ processing scripts |
+| `trustgraph-flow` | Core AI processing pipeline capabilities | `anthropic`, `openai`, `qdrant`, `fastembed`, `ollama`, `cohere`, `mistralai` | 60+ processing scripts |
 | `trustgraph-cli` | Command-line interface for client-side operations | `requests`, `aiohttp`, `rdflib`, `tabulate`, `websockets` | 49 `tg-*` CLI commands |
 | `trustgraph-embeddings-hf` | HuggingFace embeddings support | `torch`, `transformers`, `sentence-transformers`, `huggingface-hub` | `embeddings-hf` |
 | `trustgraph-bedrock` | AWS Bedrock integration | `boto3` | `text-completion-bedrock` |

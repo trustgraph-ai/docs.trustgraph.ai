@@ -37,8 +37,8 @@ This page summarizes the maturity and test coverage of TrustGraph features, inte
 
 **Can I run this in production?** Here's the quick summary:
 
-- ✅ **Core GraphRAG, Ontology RAG, and DocumentRAG** — Production-ready on Cassandra, Neo4j, and Memgraph
-- ✅ **Qdrant vector search** — Production-ready; Milvus and Pinecone in pre-production
+- ✅ **Core GraphRAG, Ontology RAG, and DocumentRAG** — Production-ready on Cassandra
+- ✅ **Qdrant vector search** — Production-ready
 - ✅ **Agent ReAct framework** — Production-ready for agent workflows
 - ✅ **Kubernetes deployments** — Production-ready on Scaleway and OVHcloud with full e2e test suites
 - ⚠️ **Other cloud platforms** — Azure AKS, GCP GKE, AWS in evaluation/pre-production; tailoring required
@@ -123,21 +123,6 @@ This page summarizes the maturity and test coverage of TrustGraph features, inte
 <td style="background-color: #2d5a3d; color: #d4f4dd;">✅ Production-ready</td>
 <td>Not a graph store per se; TrustGraph overlays a knowledge-store schema optimized for graph queries</td>
 </tr>
-<tr>
-<td>Neo4j</td>
-<td style="background-color: #2d5a3d; color: #d4f4dd;">✅ Production-ready</td>
-<td>Since v1.4</td>
-</tr>
-<tr>
-<td>Memgraph</td>
-<td style="background-color: #2d5a3d; color: #d4f4dd;">✅ Production-ready</td>
-<td>Since v1.4</td>
-</tr>
-<tr>
-<td>FalkorDB</td>
-<td style="background-color: #2d5a3d; color: #d4f4dd;">✅ Production-ready</td>
-<td>Unit testing and limited integration testing</td>
-</tr>
 </tbody>
 </table>
 
@@ -155,17 +140,7 @@ This page summarizes the maturity and test coverage of TrustGraph features, inte
 <tr>
 <td>Qdrant</td>
 <td style="background-color: #2d5a3d; color: #d4f4dd;">✅ Production-ready</td>
-<td>Default and recommended vector store</td>
-</tr>
-<tr>
-<td>Milvus</td>
-<td style="background-color: #6d4e0c; color: #fff4d6;">⚠️ Pre-production</td>
-<td>Does not receive regular testing</td>
-</tr>
-<tr>
-<td>Pinecone</td>
-<td style="background-color: #6d4e0c; color: #fff4d6;">⚠️ Pre-production</td>
-<td>Does not receive regular testing</td>
+<td>Default vector store</td>
 </tr>
 </tbody>
 </table>

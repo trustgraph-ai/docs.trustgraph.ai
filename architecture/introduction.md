@@ -71,8 +71,8 @@ understand relationships and context.
 <div class="feature-card-content">
 <ul>
 <li><strong>40+ LLM providers</strong> — Works with Anthropic, OpenAI, Google VertexAI, AWS Bedrock, and more</li>
-<li><strong>Multiple graph store options</strong> — Neo4j, Apache Cassandra, Memgraph, FalkorDB</li>
-<li><strong>Multiple vector DB options</strong> — Qdrant, Pinecone, Milvus</li>
+<li><strong>Graph store</strong> — Apache Cassandra</li>
+<li><strong>Vector DB</strong> — Qdrant</li>
 <li><strong>MCP interoperability</strong> — Native Model Context Protocol integration for external tool connections</li>
 </ul>
 </div>

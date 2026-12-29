@@ -223,15 +223,15 @@ Explore TrustGraph's comprehensive feature set designed for building intelligent
 <div class="feature-item">
 <span class="feature-item-icon">🔷</span>
 <div class="feature-item-content">
-<strong>Multiple Graph Stores</strong>
-<span>Choose from Neo4j, Apache Cassandra, Memgraph, or FalkorDB for your graph database</span>
+<strong>Graph Store</strong>
+<span>Knowledge graphs stored in Apache Cassandra, using a schema optimized for graph queries</span>
 </div>
 </div>
 <div class="feature-item">
 <span class="feature-item-icon">📐</span>
 <div class="feature-item-content">
-<strong>Vector Database Options</strong>
-<span>Built-in support for Qdrant (default), Pinecone, Milvus, and other vector stores</span>
+<strong>Vector Database</strong>
+<span>Built-in support for Qdrant for semantic search over embeddings</span>
 </div>
 </div>
 <div class="feature-item">

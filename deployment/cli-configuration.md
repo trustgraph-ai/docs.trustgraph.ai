@@ -120,27 +120,23 @@ Choose your deployment platform:
 
 ```
 ◆  Which graph store?
-│  ● Apache Cassandra (Recommended)
-│  ○ Neo4j
-│  ○ Memgraph
-│  ○ FalkorDB
+│  ● Apache Cassandra
 ```
 
 Cassandra isn't strictly a graph database, but it covers all the functionality
-TrustGraph needs - TrustGraph layers a graph schema on top of it. If you have
-a preference for one of the dedicated graph databases, use that instead.
+TrustGraph needs - TrustGraph layers a graph schema on top of it. Currently
+there is only one option for the graph store. Select Cassandra to continue.
 
 ### 4. Vector Store
 
 ```
 ◆  Which vector database?
-│  ● Qdrant (Recommended)
-│  ○ Milvus
-│  ○ Pinecone
+│  ● Qdrant
 ```
 
-Qdrant is recommended - it offers high requests-per-second, minimal latency,
-and fast indexing with accuracy control.
+Currently there is only one option for the vector store. Select Qdrant to
+continue. It offers high requests-per-second, minimal latency, and fast
+indexing with accuracy control.
 
 ### 5. Object Store
 
