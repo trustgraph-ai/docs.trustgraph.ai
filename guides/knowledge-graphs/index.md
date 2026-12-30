@@ -2,7 +2,7 @@
 title: Knowledge graph basics
 parent: Common knowledge management tasks
 nav_order: 1
-review_date: 2026-10-01
+review_date: 2027-04-26
 guide_category:
   - Common knowledge management tasks
 guide_category_order: 0

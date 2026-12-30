@@ -3,7 +3,7 @@ title: Flow Blueprints
 parent: Configuration
 nav_order: 1
 permalink: /reference/configuration/flow-blueprints
-review_date: 2026-08-01
+review_date: 2027-09-23
 ---
 
 # Flow Blueprint Configuration

@@ -1,7 +1,7 @@
 ---
 title: tg-sync-triples
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-09-16
 ---
 
 # tg-sync-triples

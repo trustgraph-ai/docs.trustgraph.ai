@@ -2,7 +2,7 @@
 title: Explainability using CLI
 nav_order: 4
 parent: Advanced knowledge management
-review_date: 2026-11-01
+review_date: 2027-04-19
 guide_category:
   - Advanced knowledge management
 guide_category_order: 3

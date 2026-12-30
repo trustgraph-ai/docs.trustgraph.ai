@@ -1,7 +1,7 @@
 ---
 title: tg-list-my-workspaces
 parent: CLI
-review_date: 2027-10-26
+review_date: 2027-07-25
 ---
 
 # tg-list-my-workspaces

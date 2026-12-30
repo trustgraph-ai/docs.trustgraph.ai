@@ -2,7 +2,7 @@
 title: Graph RAG using CLI
 nav_order: 2
 parent: Advanced knowledge management
-review_date: 2026-11-01
+review_date: 2027-04-23
 guide_category:
   - Advanced knowledge management
 guide_category_order: 1

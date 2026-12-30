@@ -2,7 +2,7 @@
 title: TrustGraph UI
 nav_order: 2
 parent: Releases
-review_date: 2027-07-17
+review_date: 2027-03-13
 ---
 
 # Changelog - TrustGraph UI

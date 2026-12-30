@@ -1,7 +1,7 @@
 ---
 title: tg-export-workspace-config
 parent: CLI
-review_date: 2027-10-26
+review_date: 2027-06-05
 ---
 
 # tg-export-workspace-config

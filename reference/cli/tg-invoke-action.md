@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-action
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-06-18
 ---
 
 # tg-invoke-action

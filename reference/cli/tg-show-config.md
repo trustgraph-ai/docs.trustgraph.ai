@@ -1,7 +1,7 @@
 ---
 title: tg-show-config
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-08-27
 ---
 
 # tg-show-config

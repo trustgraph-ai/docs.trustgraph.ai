@@ -1,7 +1,7 @@
 ---
 title: tg-list-named-graphs
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-07-26
 ---
 
 # tg-list-named-graphs

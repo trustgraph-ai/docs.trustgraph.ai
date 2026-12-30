@@ -1,7 +1,7 @@
 ---
 title: tg-set-collection
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-08-22
 ---
 
 # tg-set-collection

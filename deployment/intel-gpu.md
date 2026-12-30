@@ -2,7 +2,7 @@
 title: Intel GPU
 nav_order: 11
 parent: Deployment
-review_date: 2026-11-01
+review_date: 2027-03-29
 guide_category:
   - Data centre
 guide_banner: intel-ai.jpg

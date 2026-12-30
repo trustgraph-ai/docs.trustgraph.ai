@@ -2,7 +2,7 @@
 title: WSL networking and self-hosted models
 nav_order: 1
 parent: Docker / Podman Compose
-review_date: 2026-03-20
+review_date: 2027-04-04
 ---
 
 # WSL networking

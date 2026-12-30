@@ -2,7 +2,7 @@
 title: Information retrieval
 nav_order: 1.5
 parent: Architecture
-review_date: 2026-08-01
+review_date: 2027-03-07
 guide_category:
   - How does it work?
 guide_category_order: 1

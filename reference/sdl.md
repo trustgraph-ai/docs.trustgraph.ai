@@ -3,7 +3,7 @@ title: Structure Descriptor Language (SDL)
 parent: Reference
 nav_order: 6
 permalink: /reference/sdl
-review_date: 2026-06-01
+review_date: 2027-09-30
 ---
 
 # Structure Descriptor Language (SDL)

@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-nlp-query
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-07-04
 ---
 
 # tg-invoke-nlp-query

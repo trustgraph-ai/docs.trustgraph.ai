@@ -2,7 +2,7 @@
 title: Help and Resources
 parent: Contributing
 nav_order: 5
-review_date: 2026-08-01
+review_date: 2027-03-18
 guide_category:
   - Contributing
 guide_banner: support.jpg

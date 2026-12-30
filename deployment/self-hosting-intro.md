@@ -2,7 +2,7 @@
 title: Introduction to Self-Hosting
 nav_order: 10
 parent: Deployment
-review_date: 2026-01-28
+review_date: 2027-04-03
 guide_category:
   - Data centre
 guide_banner: self-hosted-gpu.jpg

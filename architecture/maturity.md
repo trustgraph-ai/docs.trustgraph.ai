@@ -3,7 +3,7 @@ published: false
 title: Maturity
 nav_order: 5
 parent: Architecture
-review_date: 2026-08-01
+review_date: 2027-03-05
 guide_category:
   - Enterprise integration
 guide_category_order: 2

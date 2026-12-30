@@ -1,7 +1,7 @@
 ---
 title: tg-show-actions
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-08-26
 ---
 
 # tg-show-actions

@@ -1,7 +1,7 @@
 ---
 title: tg-get-ontology
 parent: CLI
-review_date: 2027-12-02
+review_date: 2027-06-12
 ---
 
 # tg-get-ontology

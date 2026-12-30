@@ -1,7 +1,7 @@
 ---
 title: tg-disable-user
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-06-02
 ---
 
 # tg-disable-user

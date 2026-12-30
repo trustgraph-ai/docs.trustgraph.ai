@@ -13,7 +13,7 @@ guide_banner: python.jpg
 guide_labels:
   - Python
   - API
-review_date: 2026-11-01
+review_date: 2027-04-12
 ---
 
 # Building with the Python API

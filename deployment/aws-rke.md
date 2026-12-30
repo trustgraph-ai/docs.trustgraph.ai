@@ -2,7 +2,7 @@
 title: Amazon Web Services (RKE)
 nav_order: 9
 parent: Deployment
-review_date: 2026-11-01
+review_date: 2027-03-21
 guide_category:
   - Global cloud
 guide_category_order: 1

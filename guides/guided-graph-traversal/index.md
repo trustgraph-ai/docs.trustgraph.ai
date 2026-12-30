@@ -2,7 +2,7 @@
 title: Guided Graph Traversal
 nav_order: 4
 parent: Advanced knowledge management
-review_date: 2026-11-01
+review_date: 2027-04-25
 guide_category:
   - Advanced knowledge management
 guide_category_order: 4

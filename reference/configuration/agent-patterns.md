@@ -3,7 +3,7 @@ title: Agent Patterns
 parent: Configuration
 nav_order: 3
 permalink: /reference/configuration/agent-patterns
-review_date: 2027-01-01
+review_date: 2027-09-21
 ---
 
 # Agent Pattern Configuration

@@ -1,7 +1,7 @@
 ---
 title: tg-show-mcp-tools
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-09-05
 ---
 
 # tg-show-mcp-tools

@@ -1,7 +1,7 @@
 ---
 title: tg-mint-token
 parent: CLI
-review_date: 2027-10-26
+review_date: 2027-08-06
 ---
 
 # tg-mint-token

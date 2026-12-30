@@ -2,7 +2,7 @@
 title: Scaleway
 nav_order: 4
 parent: Deployment
-review_date: 2026-11-01
+review_date: 2027-04-02
 guide_category:
   - European Cloud Providers
 guide_category_order: 2

@@ -3,7 +3,7 @@ title: Config Types
 parent: Configuration
 nav_order: 4
 permalink: /reference/configuration/config-types
-review_date: 2027-01-01
+review_date: 2027-09-22
 ---
 
 # Configuration Types

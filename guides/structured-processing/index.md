@@ -2,7 +2,7 @@
 title: Structured data processing
 parent: Advanced knowledge management
 nav_order: 7
-review_date: 2026-11-01
+review_date: 2027-05-05
 guide_category:
   - Advanced knowledge management
 guide_category_order: 1

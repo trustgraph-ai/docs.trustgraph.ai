@@ -3,7 +3,7 @@ title: Agent Task Types
 parent: Configuration
 nav_order: 3.5
 permalink: /reference/configuration/agent-task-types
-review_date: 2027-01-01
+review_date: 2027-09-21
 ---
 
 # Agent Task Type Configuration

@@ -2,7 +2,7 @@
 title: Document processing with Python API
 nav_order: 5
 parent: Building with TrustGraph
-review_date: 2026-11-01
+review_date: 2027-04-09
 guide_category:
   - Building with TrustGraph
 guide_category_order: 5

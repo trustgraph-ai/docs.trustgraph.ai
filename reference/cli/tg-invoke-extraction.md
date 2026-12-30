@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-extraction
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-06-27
 ---
 
 # tg-invoke-extraction

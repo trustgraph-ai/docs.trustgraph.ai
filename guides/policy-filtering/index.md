@@ -2,7 +2,7 @@
 title: Policy-Based Query Filtering
 nav_order: 3
 parent: Managing operations
-review_date: 2026-11-01
+review_date: 2027-05-03
 guide_category:
   - Managing operations
 guide_category_order: 3

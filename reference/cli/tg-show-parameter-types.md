@@ -1,7 +1,7 @@
 ---
 title: tg-show-parameter-types
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-09-06
 ---
 
 # tg-show-parameter-types

@@ -2,7 +2,7 @@
 title: Building with React and Typescript
 nav_order: 8
 parent: Building with TrustGraph
-review_date: 2026-08-01
+review_date: 2027-04-13
 guide_category:
   - Building with TrustGraph
 guide_category_order: 8

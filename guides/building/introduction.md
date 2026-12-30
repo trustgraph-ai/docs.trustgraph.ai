@@ -2,7 +2,7 @@
 title: Introduction to building with TrustGraph
 nav_order: 1
 parent: Building with TrustGraph
-review_date: 2026-10-01
+review_date: 2027-04-11
 guide_category:
   - Building with TrustGraph
 guide_category_order: 1

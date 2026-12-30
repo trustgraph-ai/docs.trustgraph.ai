@@ -2,7 +2,7 @@
 title: Introduction to command-line tools
 nav_order: 2
 parent: Building with TrustGraph
-review_date: 2026-08-01
+review_date: 2027-04-07
 guide_category:
   - Building with TrustGraph
 guide_category_order: 2

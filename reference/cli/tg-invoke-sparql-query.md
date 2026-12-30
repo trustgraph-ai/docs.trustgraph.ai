@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-sparql-query
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-07-14
 ---
 
 # tg-invoke-sparql-query

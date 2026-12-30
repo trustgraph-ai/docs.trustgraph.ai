@@ -1,7 +1,7 @@
 ---
 title: tg-load-knowledge
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-08-02
 ---
 
 # tg-load-knowledge

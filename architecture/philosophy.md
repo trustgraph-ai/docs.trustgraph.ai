@@ -3,7 +3,7 @@ published: false
 title: Philosophy
 nav_order: 1
 parent: Architecture
-review_date: 2026-08-01
+review_date: 2027-03-06
 guide_category:
   - Concepts
 guide_category_order: 2

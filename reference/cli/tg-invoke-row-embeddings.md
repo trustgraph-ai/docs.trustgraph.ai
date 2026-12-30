@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-row-embeddings
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-07-12
 ---
 
 # tg-invoke-row-embeddings

@@ -2,7 +2,7 @@
 title: Ontology RAG using CLI
 nav_order: 3
 parent: Advanced knowledge management
-review_date: 2026-11-01
+review_date: 2027-05-01
 guide_category:
   - Advanced knowledge management
 guide_category_order: 2

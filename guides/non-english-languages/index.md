@@ -2,7 +2,7 @@
 title: Working with non-English languages
 nav_order: 10
 parent: Common knowledge management tasks
-review_date: 2026-11-01
+review_date: 2027-04-30
 guide_category:
   - Common knowledge management tasks
 guide_category_order: 10

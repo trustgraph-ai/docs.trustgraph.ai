@@ -2,7 +2,7 @@
 title: Minikube
 nav_order: 2
 parent: Deployment
-review_date: 2026-11-01
+review_date: 2027-03-30
 guide_category:
   - Standalone deployment
 guide_category_order: 2

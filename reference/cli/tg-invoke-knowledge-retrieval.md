@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-knowledge-retrieval
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-07-01
 ---
 
 # tg-invoke-knowledge-retrieval

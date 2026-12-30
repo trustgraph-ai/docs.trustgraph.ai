@@ -1,7 +1,7 @@
 ---
 title: tg-graph-to-turtle
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-06-15
 ---
 
 # tg-graph-to-turtle

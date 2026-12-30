@@ -1,7 +1,7 @@
 ---
 title: tg-list-cloze-models
 parent: CLI
-review_date: 2027-10-26
+review_date: 2027-07-20
 ---
 
 # tg-list-cloze-models

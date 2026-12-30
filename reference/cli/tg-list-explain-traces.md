@@ -1,7 +1,7 @@
 ---
 title: tg-list-explain-traces
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-07-22
 ---
 
 # tg-list-explain-traces

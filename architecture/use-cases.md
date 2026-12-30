@@ -3,7 +3,7 @@ published: false
 title: Use Cases
 nav_order: 3
 parent: Architecture
-review_date: 2026-04-01
+review_date: 2027-03-09
 guide_category:
   - Enterprise integration
 guide_category_order: 1

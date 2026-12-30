@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-cloze
 parent: CLI
-review_date: 2027-10-26
+review_date: 2027-06-21
 ---
 
 # tg-invoke-cloze

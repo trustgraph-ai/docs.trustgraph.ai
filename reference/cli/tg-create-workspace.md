@@ -1,7 +1,7 @@
 ---
 title: tg-create-workspace
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-05-18
 ---
 
 # tg-create-workspace

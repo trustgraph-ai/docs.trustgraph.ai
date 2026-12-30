@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-mcp-tool
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-07-03
 ---
 
 # tg-invoke-mcp-tool

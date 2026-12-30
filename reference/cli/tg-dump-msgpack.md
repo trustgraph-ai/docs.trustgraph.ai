@@ -1,7 +1,7 @@
 ---
 title: tg-dump-msgpack
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-06-03
 ---
 
 # tg-dump-msgpack

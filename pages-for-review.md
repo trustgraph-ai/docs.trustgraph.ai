@@ -76,7 +76,7 @@ Add `review_date` to the front matter:
 ```yaml
 ---
 title: Your Page Title
-review_date: 2025-12-01
+review_date: 2027-05-09
 ---
 ```
 

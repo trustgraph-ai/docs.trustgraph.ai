@@ -2,7 +2,7 @@
 title: Security
 nav_order: 50
 parent: Architecture
-review_date: 2027-01-01
+review_date: 2027-03-08
 guide_category:
   - Enterprise integration
 guide_category_order: 3

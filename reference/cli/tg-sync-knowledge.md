@@ -1,7 +1,7 @@
 ---
 title: tg-sync-knowledge
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-09-15
 ---
 
 # tg-sync-knowledge

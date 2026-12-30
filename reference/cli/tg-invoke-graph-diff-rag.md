@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-graph-diff-rag
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-06-28
 ---
 
 # tg-invoke-graph-diff-rag

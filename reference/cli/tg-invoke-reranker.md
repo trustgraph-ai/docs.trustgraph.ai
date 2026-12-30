@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-reranker
 parent: CLI
-review_date: 2027-07-17
+review_date: 2027-07-11
 ---
 
 # tg-invoke-reranker

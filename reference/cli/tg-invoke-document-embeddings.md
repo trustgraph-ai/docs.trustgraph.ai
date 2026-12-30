@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-document-embeddings
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-06-24
 ---
 
 # tg-invoke-document-embeddings

@@ -1,7 +1,7 @@
 ---
 title: tg-save-doc-embeds
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-08-21
 ---
 
 # tg-save-doc-embeds

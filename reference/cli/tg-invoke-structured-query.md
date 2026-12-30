@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-structured-query
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-07-15
 ---
 
 # tg-invoke-structured-query

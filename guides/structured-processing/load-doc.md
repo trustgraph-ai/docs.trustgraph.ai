@@ -2,7 +2,7 @@
 title: Structured data load from a document
 parent: Structured data processing
 nav_order: 2
-review_date: 2026-11-01
+review_date: 2027-05-06
 ---
 
 # Structured Data Load from a Document

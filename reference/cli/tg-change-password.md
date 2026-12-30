@@ -1,7 +1,7 @@
 ---
 title: tg-change-password
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-05-16
 ---
 
 # tg-change-password
