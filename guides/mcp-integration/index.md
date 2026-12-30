@@ -2,7 +2,7 @@
 title: MCP Integration
 parent: Agentic systems
 nav_order: 1
-review_date: 2026-03-06
+review_date: 2027-04-28
 guide_category:
   - Agentic systems
 guide_category_order: 3

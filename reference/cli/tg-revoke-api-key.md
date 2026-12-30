@@ -1,7 +1,7 @@
 ---
 title: tg-revoke-api-key
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-08-20
 ---
 
 # tg-revoke-api-key

@@ -3,7 +3,7 @@ title: Parameter Types
 parent: Configuration
 nav_order: 3
 permalink: /reference/configuration/parameters
-review_date: 2026-08-01
+review_date: 2027-09-26
 ---
 
 # Parameter Type Configuration

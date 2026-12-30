@@ -1,7 +1,7 @@
 ---
 title: tg-put-remote-action
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-08-15
 ---
 
 # tg-put-remote-action

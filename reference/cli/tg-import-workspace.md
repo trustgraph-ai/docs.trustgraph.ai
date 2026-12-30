@@ -1,7 +1,7 @@
 ---
 title: tg-import-workspace
 parent: CLI
-review_date: 2027-07-17
+review_date: 2027-06-17
 ---
 
 # tg-import-workspace

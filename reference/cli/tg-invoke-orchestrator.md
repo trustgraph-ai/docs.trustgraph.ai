@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-orchestrator
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-07-07
 ---
 
 # tg-invoke-orchestrator

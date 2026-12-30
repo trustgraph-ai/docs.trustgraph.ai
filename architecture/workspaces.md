@@ -2,7 +2,7 @@
 title: Workspaces & Data Isolation
 nav_order: 30
 parent: Architecture
-review_date: 2026-11-01
+review_date: 2027-03-10
 guide_category:
   - Enterprise integration
 guide_category_order: 5

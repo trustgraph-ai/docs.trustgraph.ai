@@ -1,7 +1,7 @@
 ---
 title: tg-bump-graph-version
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-05-15
 ---
 
 # tg-bump-graph-version

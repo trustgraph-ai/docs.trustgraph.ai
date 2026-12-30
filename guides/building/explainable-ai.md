@@ -2,7 +2,7 @@
 title: Explainable AI with TypeScript
 nav_order: 10
 parent: Building with TrustGraph
-review_date: 2026-08-01
+review_date: 2027-04-10
 guide_category:
   - Building with TrustGraph
 guide_category_order: 10

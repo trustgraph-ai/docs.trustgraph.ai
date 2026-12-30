@@ -2,7 +2,7 @@
 title: Introduction to the TypeScript libraries
 nav_order: 6
 parent: Building with TrustGraph
-review_date: 2026-08-01
+review_date: 2027-04-13
 guide_category:
   - Building with TrustGraph
 guide_category_order: 6

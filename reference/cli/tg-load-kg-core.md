@@ -1,7 +1,7 @@
 ---
 title: tg-load-kg-core
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-08-01
 ---
 
 # tg-load-kg-core

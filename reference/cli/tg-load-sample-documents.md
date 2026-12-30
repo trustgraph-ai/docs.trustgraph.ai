@@ -1,7 +1,7 @@
 ---
 title: tg-load-sample-documents
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-08-03
 ---
 
 # tg-load-sample-documents

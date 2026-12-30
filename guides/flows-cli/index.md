@@ -2,7 +2,7 @@
 title: Managing Flows using CLI
 parent: Advanced knowledge management
 nav_order: 5
-review_date: 2026-11-01
+review_date: 2027-04-21
 guide_category:
   - Advanced knowledge management
 guide_category_order: 5

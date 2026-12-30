@@ -1,7 +1,7 @@
 ---
 title: tg-add-library-document
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-05-13
 ---
 
 # tg-add-library-document

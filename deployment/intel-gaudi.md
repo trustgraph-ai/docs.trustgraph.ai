@@ -2,7 +2,7 @@
 title: Intel GPU
 nav_order: 12
 parent: Deployment
-review_date: 2025-12-02
+review_date: 2027-03-28
 guide_category:
   - Data centre
 guide_category_order: 3

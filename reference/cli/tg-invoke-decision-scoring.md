@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-decision-scoring
 parent: CLI
-review_date: 2027-10-26
+review_date: 2027-06-22
 ---
 
 # tg-invoke-decision-scoring

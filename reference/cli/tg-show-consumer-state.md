@@ -1,7 +1,7 @@
 ---
 title: tg-show-consumer-state
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-08-28
 ---
 
 # tg-show-consumer-state

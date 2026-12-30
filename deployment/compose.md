@@ -2,7 +2,7 @@
 title: Docker / Podman Compose
 nav_order: 1
 parent: Deployment
-review_date: 2026-11-01
+review_date: 2027-03-25
 guide_category:
   - Standalone deployment
 guide_category_order: 1

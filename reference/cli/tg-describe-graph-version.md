@@ -1,7 +1,7 @@
 ---
 title: tg-describe-graph-version
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-05-30
 ---
 
 # tg-describe-graph-version

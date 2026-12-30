@@ -1,7 +1,7 @@
 ---
 title: tg-put-policy-rule
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-08-14
 ---
 
 # tg-put-policy-rule

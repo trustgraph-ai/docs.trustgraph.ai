@@ -1,7 +1,7 @@
 ---
 title: tg-delete-remote-action
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-05-26
 ---
 
 # tg-delete-remote-action

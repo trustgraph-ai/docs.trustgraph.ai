@@ -2,7 +2,7 @@
 title: CLI Configuration Tool
 nav_order: 2
 parent: Deployment
-review_date: 2026-11-01
+review_date: 2027-03-24
 guide_category:
   - Deployment fundamentals
 guide_category_order: 2

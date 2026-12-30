@@ -2,7 +2,7 @@
 title: AMD GPU
 nav_order: 11
 parent: Deployment
-review_date: 2026-01-28
+review_date: 2027-03-20
 guide_category:
   - Data centre
 guide_banner: amd-gpu.jpg

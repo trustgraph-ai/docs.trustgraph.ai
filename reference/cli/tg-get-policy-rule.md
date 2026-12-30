@@ -1,7 +1,7 @@
 ---
 title: tg-get-policy-rule
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-06-13
 ---
 
 # tg-get-policy-rule

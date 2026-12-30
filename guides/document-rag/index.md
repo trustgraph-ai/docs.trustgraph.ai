@@ -2,7 +2,7 @@
 title: Document RAG
 nav_order: 4
 parent: Common knowledge management tasks
-review_date: 2026-11-01
+review_date: 2027-04-19
 guide_category:
   - Common knowledge management tasks
 guide_category_order: 3

@@ -1,7 +1,7 @@
 ---
 title: tg-delete-policy-rule
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-05-25
 ---
 
 # tg-delete-policy-rule

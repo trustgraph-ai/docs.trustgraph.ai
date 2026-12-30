@@ -2,7 +2,7 @@
 title: Azure AKS
 nav_order: 5
 parent: Deployment
-review_date: 2026-11-01
+review_date: 2027-03-22
 guide_category:
   - Global cloud
 guide_category_order: 2

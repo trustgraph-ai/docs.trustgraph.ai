@@ -1,7 +1,7 @@
 ---
 title: tg-delete-kg-core
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-05-23
 ---
 
 # tg-delete-kg-core

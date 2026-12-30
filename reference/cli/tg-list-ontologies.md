@@ -1,7 +1,7 @@
 ---
 title: tg-list-ontologies
 parent: CLI
-review_date: 2027-12-02
+review_date: 2027-07-26
 ---
 
 # tg-list-ontologies

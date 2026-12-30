@@ -1,7 +1,7 @@
 ---
 title: tg-get-config-item
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-06-08
 ---
 
 # tg-get-config-item

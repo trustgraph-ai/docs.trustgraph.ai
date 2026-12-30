@@ -1,7 +1,7 @@
 ---
 title: tg-set-token-costs
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-08-24
 ---
 
 # tg-set-token-costs

@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-agent
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-06-19
 ---
 
 # tg-invoke-agent

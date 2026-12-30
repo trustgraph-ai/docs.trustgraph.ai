@@ -3,7 +3,7 @@ published: false
 title: Introduction
 nav_order: 0
 parent: Architecture
-review_date: 2026-08-01
+review_date: 2027-03-04
 guide_category:
   - Concepts
 guide_category_order: 1

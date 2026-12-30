@@ -2,7 +2,7 @@
 title: Python API reference
 nav_order: 2
 parent: APIs
-review_date: 2026-11-01
+review_date: 2027-05-12
 ---
 # TrustGraph Python API Reference
 

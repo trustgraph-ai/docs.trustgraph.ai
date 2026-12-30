@@ -1,7 +1,7 @@
 ---
 title: tg-load-structured-data
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-08-04
 ---
 
 # tg-load-structured-data

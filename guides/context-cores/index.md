@@ -2,7 +2,7 @@
 title: Working with Context Cores
 parent: Common knowledge management tasks
 nav_order: 5
-review_date: 2026-11-01
+review_date: 2027-04-16
 guide_category:
   - Common knowledge management tasks
 guide_category_order: 4

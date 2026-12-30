@@ -1,7 +1,7 @@
 ---
 title: tg-delete-collection
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-05-20
 ---
 
 # tg-delete-collection

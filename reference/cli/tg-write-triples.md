@@ -1,7 +1,7 @@
 ---
 title: tg-write-triples
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-09-20
 ---
 
 # tg-write-triples

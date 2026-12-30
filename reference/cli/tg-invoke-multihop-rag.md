@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-multihop-rag
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-07-03
 ---
 
 # tg-invoke-multihop-rag

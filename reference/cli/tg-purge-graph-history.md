@@ -1,7 +1,7 @@
 ---
 title: tg-purge-graph-history
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-08-08
 ---
 
 # tg-purge-graph-history

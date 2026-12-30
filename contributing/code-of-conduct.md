@@ -2,7 +2,7 @@
 title: Code of Conduct
 nav_order: 6
 parent: Contributing
-review_date: 2026-08-01
+review_date: 2027-03-15
 guide_category:
   - Contributing
 guide_banner: rules.jpg

@@ -1,7 +1,7 @@
 ---
 title: tg-put-ontology
 parent: CLI
-review_date: 2027-12-02
+review_date: 2027-08-13
 ---
 
 # tg-put-ontology

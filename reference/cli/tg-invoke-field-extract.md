@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-field-extract
 parent: CLI
-review_date: 2027-12-02
+review_date: 2027-06-27
 ---
 
 # tg-invoke-field-extract

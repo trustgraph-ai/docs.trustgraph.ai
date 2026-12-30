@@ -1,7 +1,7 @@
 ---
 title: tg-show-tools
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-09-10
 ---
 
 # tg-show-tools

@@ -1,7 +1,7 @@
 ---
 title: tg-list-collections
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-07-20
 ---
 
 # tg-list-collections

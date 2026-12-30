@@ -1,7 +1,7 @@
 ---
 title: tg-reset-password
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-08-18
 ---
 
 # tg-reset-password

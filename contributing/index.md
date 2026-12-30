@@ -2,7 +2,7 @@
 title: Contributing
 nav_order: 800
 has_children: true
-review_date: 2026-08-01
+review_date: 2027-03-19
 ---
 
 # Contributing to TrustGraph

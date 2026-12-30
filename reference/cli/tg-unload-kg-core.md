@@ -1,7 +1,7 @@
 ---
 title: tg-unload-kg-core
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-09-16
 ---
 
 # tg-unload-kg-core

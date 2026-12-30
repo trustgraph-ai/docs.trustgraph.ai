@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-concept-extraction
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-06-21
 ---
 
 # tg-invoke-concept-extraction

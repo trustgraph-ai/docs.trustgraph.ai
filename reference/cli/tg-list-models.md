@@ -1,7 +1,7 @@
 ---
 title: tg-list-models
 parent: CLI
-review_date: 2027-10-26
+review_date: 2027-07-24
 ---
 
 # tg-list-models

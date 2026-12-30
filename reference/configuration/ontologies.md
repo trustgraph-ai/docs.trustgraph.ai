@@ -3,7 +3,7 @@ title: Ontologies
 parent: Configuration
 nav_order: 2.5
 permalink: /reference/configuration/ontologies
-review_date: 2026-08-01
+review_date: 2027-09-25
 ---
 
 # Ontology Configuration

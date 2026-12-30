@@ -2,7 +2,7 @@
 title: Command-line document management
 nav_order: 3
 parent: Building with TrustGraph
-review_date: 2026-11-01
+review_date: 2027-04-08
 guide_category:
   - Building with TrustGraph
 guide_category_order: 3

@@ -1,7 +1,7 @@
 ---
 title: tg-delete-config-item
 parent: CLI
-review_date: 2027-10-26
+review_date: 2027-05-21
 ---
 
 # tg-delete-config-item

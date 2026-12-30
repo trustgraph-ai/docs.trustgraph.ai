@@ -1,7 +1,7 @@
 ---
 title: tg-get-de-core
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-06-09
 ---
 
 # tg-get-de-core

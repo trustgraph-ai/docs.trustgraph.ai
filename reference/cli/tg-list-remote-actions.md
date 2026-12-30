@@ -1,7 +1,7 @@
 ---
 title: tg-list-remote-actions
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-07-28
 ---
 
 # tg-list-remote-actions

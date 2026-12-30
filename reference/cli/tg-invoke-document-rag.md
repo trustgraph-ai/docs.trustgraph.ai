@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-document-rag
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-06-25
 ---
 
 # tg-invoke-document-rag

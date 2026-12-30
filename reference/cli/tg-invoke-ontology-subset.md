@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-ontology-subset
 parent: CLI
-review_date: 2027-12-02
+review_date: 2027-07-06
 ---
 
 # tg-invoke-ontology-subset

@@ -3,7 +3,7 @@ published: false
 title: Enterprise Offerings
 nav_order: 10
 parent: Architecture
-review_date: 2026-08-01
+review_date: 2027-03-02
 guide_category:
   - Enterprise integration
 guide_category_order: 3

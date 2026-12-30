@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-graph-rag
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-06-30
 ---
 
 # tg-invoke-graph-rag

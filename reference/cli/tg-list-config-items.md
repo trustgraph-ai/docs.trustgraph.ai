@@ -1,7 +1,7 @@
 ---
 title: tg-list-config-items
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-07-21
 ---
 
 # tg-list-config-items

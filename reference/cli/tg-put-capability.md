@@ -1,7 +1,7 @@
 ---
 title: tg-put-capability
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-08-09
 ---
 
 # tg-put-capability

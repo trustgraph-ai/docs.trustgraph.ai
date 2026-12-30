@@ -1,7 +1,7 @@
 ---
 title: tg-create-api-key
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-05-17
 ---
 
 # tg-create-api-key

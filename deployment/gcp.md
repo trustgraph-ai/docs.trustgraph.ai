@@ -2,7 +2,7 @@
 title: Google Cloud Platform
 nav_order: 6
 parent: Deployment
-review_date: 2026-11-01
+review_date: 2027-03-27
 guide_category:
   - Global cloud
 guide_category_order: 3

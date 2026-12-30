@@ -3,7 +3,7 @@ title: Schemas
 parent: Configuration
 nav_order: 2
 permalink: /reference/configuration/schemas
-review_date: 2026-08-01
+review_date: 2027-09-27
 ---
 
 # Schema Configuration

@@ -1,7 +1,7 @@
 ---
 title: tg-show-token-costs
 parent: CLI
-review_date: 2027-05-21
+review_date: 2027-09-09
 ---
 
 # tg-show-token-costs

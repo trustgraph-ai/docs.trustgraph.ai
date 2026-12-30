@@ -2,7 +2,7 @@
 title: Agent integration
 parent: Structured data processing
 nav_order: 5
-review_date: 2026-11-01
+review_date: 2027-05-04
 ---
 
 # Agent Integration with Structured Queries

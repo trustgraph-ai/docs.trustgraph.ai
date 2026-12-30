@@ -2,7 +2,7 @@
 title: Graph RAG
 nav_order: 2
 parent: Common knowledge management tasks
-review_date: 2026-11-01
+review_date: 2027-04-24
 guide_category:
   - Common knowledge management tasks
 guide_category_order: 1

@@ -1,7 +1,7 @@
 ---
 title: tg-describe-image
 parent: CLI
-review_date: 2027-08-24
+review_date: 2027-05-31
 ---
 
 # tg-describe-image

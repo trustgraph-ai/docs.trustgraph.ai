@@ -1,7 +1,7 @@
 ---
 title: tg-list-schemas
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-07-29
 ---
 
 # tg-list-schemas

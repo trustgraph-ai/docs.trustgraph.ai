@@ -1,7 +1,7 @@
 ---
 title: tg-invoke-document-decode
 parent: CLI
-review_date: 2027-12-24
+review_date: 2027-06-23
 ---
 
 # tg-invoke-document-decode
